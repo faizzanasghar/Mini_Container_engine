@@ -3,9 +3,11 @@
 #include <time.h>
 #include <sys/stat.h>
 #include <string.h>
+#include <pthread.h>
 
 static pthread_mutex_t log_mutex = PTHREAD_MUTEX_INITIALIZER;
 static FILE* main_log_file = NULL;
+static int console_output_enabled = 1;
 
 void logger_init() {
     mkdir("logs", 0777);
@@ -13,6 +15,10 @@ void logger_init() {
     if (!main_log_file) {
         perror("Failed to open main log file");
     }
+}
+
+void logger_set_console_output(int enabled) {
+    console_output_enabled = enabled;
 }
 
 void log_msg(LogLevel level, const char* component, const char* format, ...) {
@@ -35,12 +41,14 @@ void log_msg(LogLevel level, const char* component, const char* format, ...) {
 
     va_list args;
     
-    // Print to console with color
-    printf("[%s] %s[%s]\033[0m [%s] ", date, color_str, level_str, component);
-    va_start(args, format);
-    vprintf(format, args);
-    va_end(args);
-    printf("\n");
+    if (console_output_enabled) {
+        // Print to console with color
+        printf("[%s] %s[%s]\033[0m [%s] ", date, color_str, level_str, component);
+        va_start(args, format);
+        vprintf(format, args);
+        va_end(args);
+        printf("\n");
+    }
 
     // Print to file
     if (main_log_file) {
