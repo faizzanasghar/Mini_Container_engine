@@ -1,9 +1,9 @@
 # MiniEngine OS Dashboard: Senior Capstone Project
 
 ## 👥 Project Members
-- **24F-0027** Abu Bakar
-- **24F-0023** Ahmad Hassan
-- **24F-0052** Faizan Asghar
+- **24F-0027** Abu Bakar.
+- **24F-0023** Ahmad Hassan.
+- **24F-0052** Faizan Asghar.
 
 ---
 
